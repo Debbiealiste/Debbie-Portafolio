@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debbie Gabriela Aliste | Teatro Aplicado & Pedagogía</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --terracotta: #C65D3B;
+            --forest: #2D4A3E;
+            --beige: #F5F1EB;
+            --clay: #D4A574;
+            --charcoal: #2C2C2C;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--beige);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'League Spartan', sans-serif;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .curtain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--forest);
+            z-index: 50;
+            transform: translateY(0);
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .curtain.open {
+            transform: translateY(-100%);
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--clay);
+            opacity: 0.4;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-dot.active {
+            opacity: 1;
+            background: var(--terracotta);
+            transform: scale(1.2);
+        }
+        
+        .card-hover {
+            transition: all 0.4s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(45, 74, 62, 0.15);
+        }
+        
+        .text-reveal {
+            overflow: hidden;
+        }
+        
+        .text-reveal span {
+            display: inline-block;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+        
+        .active .text-reveal span {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-anim {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .line-accent {
+            width: 60px;
+            height: 3px;
+            background: var(--terracotta);
+            margin: 1rem 0;
+        }
+        
+        .project-card {
+            background: white;
+            border-left: 4px solid var(--terracotta);
+        }
+        
+        .title-large {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        
+        .title-medium {
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        
+        .image-mask {
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .image-mask img {
+            transition: transform 0.6s ease;
+        }
+        
+        .image-mask:hover img {
+            transform: scale(1.05);
+        }
+        
+        .parallax-img {
+            transform: translateZ(0);
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Cortina inicial -->
+    <div class="curtain" id="curtain">
+        <div class="h-full flex items-center justify-center">
+            <div class="text-center text-white">
+                <div class="font-display text-4xl md:text-6xl mb-4 opacity-0" id="curtain-text" style="transition: opacity 1s ease;">
+                    Debbie Gabriela Aliste
+                </div>
+                <div class="text-lg md:text-xl font-light tracking-widest opacity-0" id="curtain-sub" style="transition: opacity 1s ease 0.3s;">
+                    Teatro Aplicado | Investigación–Acción
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación lateral -->
+    <div class="fixed right-8 top-1/2 transform -translate-y-1/2 z-40 space-y-4 hidden md:block">
+        <div class="nav-dot active" onclick="goToSlide(0)"></div>
+        <div class="nav-dot" onclick="goToSlide(1)"></div>
+        <div class="nav-dot" onclick="goToSlide(2)"></div>
+        <div class="nav-dot" onclick="goToSlide(3)"></div>
+        <div class="nav-dot" onclick="goToSlide(4)"></div>
+        <div class="nav-dot" onclick="goToSlide(5)"></div>
+        <div class="nav-dot" onclick="goToSlide(6)"></div>
+        <div class="nav-dot" onclick="goToSlide(7)"></div>
+    </div>
+
+    <!-- Contenido principal -->
+    <main class="relative">
+
+        <!-- Slide 1: Portada con foto de perfil -->
+        <section class="slide active flex items-center justify-center relative overflow-hidden" id="slide-0">
+            <div class="absolute inset-0 opacity-5">
+                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M0,50 Q25,30 50,50 T100,50 L100,100 L0,100 Z" fill="#2D4A3E" />
+                </svg>
+            </div>
+            
+            <div class="container mx-auto px-6 md:px-12 relative z-10">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-center md:text-left order-2 md:order-1">
+                        <div class="text-reveal mb-4">
+                            <span class="stagger-1 text-sm md:text-base tracking-[0.3em] uppercase font-semibold" style="color: var(--terracotta);">
+                                Actriz | Pedagoga | Investigadora
+                            </span>
+                        </div>
+                        
+                        <div class="text-reveal mb-6">
+                            <span class="stagger-2 font-display title-large text-5xl md:text-6xl lg:text-7xl" style="color: var(--forest);">
+                                Debbie Gabriela<br>Aliste Bustamante
+                            </span>
+                        </div>
+                        
+                        <div class="line-accent mx-auto md:mx-0"></div>
+                        
+                        <div class="text-reveal max-w-2xl mt-8">
+                            <span class="stagger-3 text-lg md:text-xl font-light leading-relaxed" style="color: var(--charcoal);">
+                                Teatro Aplicado | Investigación–Acción<br>
+                                <em class="font-display">Arte, Educación y Territorio</em>
+                            </span>
+                        </div>
+
+                        <div class="mt-12 float-anim">
+                            <i data-lucide="chevron-down" class="w-8 h-8 mx-auto md:mx-0 opacity-50" style="color: var(--forest);"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="order-1 md:order-2 flex justify-center">
+                        <div class="image-mask w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-white shadow-2xl">
+                            <img src="/mnt/kimi/upload/foto carnet 2.jpg" alt="Debbie Gabriela Aliste" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Declaración de Práctica -->
+        <section class="slide flex items-center py-20" id="slide-1" style="background: linear-gradient(135deg, #F5F1EB 0%, #EDE8E0 100%);">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="text-reveal">
+                            <span class="stagger-1 text-sm tracking-[0.2em] uppercase font-semibold mb-2 block" style="color: var(--terracotta);">Declaración de Práctica</span>
+                        </div>
+                        <div class="text-reveal">
+                            <span class="stagger-2 font-display title-large text-4xl md:text-5xl mb-6 block" style="color: var(--forest);">El teatro como dispositivo de transformación</span>
+                        </div>
+                        <div class="line-accent"></div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="text-reveal">
+                            <span class="stagger-3 text-lg leading-relaxed block">
+                                Mi práctica se sitúa en el cruce entre <strong>Teatro Aplicado</strong>, educación e intervención social. Diseño dispositivos escénicos situados que activan memoria, identidad y diálogo en contextos educativos y comunitarios.
+                            </span>
+                        </div>
+                        
+                        <div class="project-card p-6 rounded-lg shadow-sm card-hover text-reveal">
+                            <span class="stagger-4 block">
+                                <h3 class="font-display title-medium text-xl mb-3" style="color: var(--forest);">Enfoque Investigación–Acción</h3>
+                                <p class="text-sm leading-relaxed">Diseñar, implementar, observar, ajustar y sistematizar. Una metodología cíclica que permite la adaptación constante a las necesidades territoriales.</p>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Formación -->
+        <section class="slide py-20" id="slide-2">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="text-center mb-16">
+                    <span class="text-sm tracking-[0.2em] uppercase font-semibold block mb-4" style="color: var(--terracotta);">Trayectoria Académica</span>
+                    <h2 class="font-display title-large text-4xl md:text-5xl" style="color: var(--forest);">Formación Especializada</h2>
+                    <div class="line-accent mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    <div class="bg-white p-8 rounded-lg shadow-sm card-hover border-t-4" style="border-color: var(--terracotta);">
+                        <i data-lucide="graduation-cap" class="w-8 h-8 mb-4" style="color: var(--terracotta);"></i>
+                        <h3 class="font-display title-medium text-xl mb-2" style="color: var(--forest);">Magíster Interdisciplinario</h3>
+                        <p class="text-sm text-gray-600 mb-2">Intervención Social</p>
+                        <p class="text-xs uppercase tracking-wider" style="color: var(--clay);">UAH</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-lg shadow-sm card-hover border-t-4" style="border-color: var(--forest);">
+                        <i data-lucide="award" class="w-8 h-8 mb-4" style="color: var(--forest);"></i>
+                        <h3 class="font-display title-medium text-xl mb-2" style="color: var(--forest);">Diplomado</h3>
+                        <p class="text-sm text-gray-600 mb-2">Teatro Aplicado</p>
+                        <p class="text-xs uppercase tracking-wider" style="color: var(--clay);">PUC</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-lg shadow-sm card-hover border-t-4" style="border-color: var(--clay);">
+                        <i data-lucide="star" class="w-8 h-8 mb-4" style="color: var(--clay);"></i>
+                        <h3 class="font-display title-medium text-xl mb-2" style="color: var(--forest);">Licenciada</h3>
+                        <p class="text-sm text-gray-600 mb-2">Actuación</p>
+                        <p class="text-xs uppercase tracking-wider" style="color: var(--clay);">PUC</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-lg shadow-sm card-hover">
+                        <h3 class="font-display title-medium text-lg mb-2" style="color: var(--forest);">Certificados</h3>
+                        <p class="text-sm text-gray-600">Educación y Políticas Públicas</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-lg shadow-sm card-hover">
+                        <h3 class="font-display title-medium text-lg mb-2" style="color: var(--forest);">Diplomado</h3>
+                        <p class="text-sm text-gray-600">Gestión de Personas</p>
+                        <p class="text-xs uppercase tracking-wider" style="color: var(--clay);">UDP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Línea 1 - Educación Pública con imagen -->
+        <section class="slide py-20" id="slide-3" style="background-color: var(--forest); color: white;">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <span class="text-sm tracking-[0.2em] uppercase font-semibold block mb-4" style="color: var(--clay);">Línea 1</span>
+                        <h2 class="font-display title-large text-4xl md:text-5xl mb-6">Teatro Aplicado en Educación Pública</h2>
+                        <div class="w-16 h-1 bg-white opacity-30 mb-6"></div>
+                        <p class="text-sm opacity-80 leading-relaxed mb-6">Programa Teatro en la Educación (TELE) – Fundación Teatro a Mil</p>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-white bg-opacity-10 backdrop-blur p-6 rounded-lg">
+                                <h3 class="font-display title-medium text-xl mb-3 flex items-center gap-3">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                    Coordinación Pedagógica
+                                </h3>
+                                <p class="text-sm opacity-90 leading-relaxed">Acompañamiento en aula, diseño metodológico y evaluación cualitativa de impacto en establecimientos educacionales públicos.</p>
+                            </div>
+
+                            <div class="bg-white bg-opacity-10 backdrop-blur p-6 rounded-lg">
+                                <h3 class="font-display title-medium text-xl mb-3 flex items-center gap-3">
+                                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                                    Investigación y Difusión
+                                </h3>
+                                <p class="text-sm opacity-90 leading-relaxed mb-2">• Artículo en Revista Cátedra Paralela (2024)</p>
+                                <p class="text-sm opacity-90 leading-relaxed">• Ponencias en Universidad de Chile y Universidad del Biobío</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-mask h-96 md:h-[500px]">
+                        <img src="/mnt/kimi/upload/IMG-20251127-WA0094(1).jpg" alt="Presentación teatral con estudiantes" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Proceso Creativo -->
+        <section class="slide py-20" id="slide-4">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 md:order-1 space-y-6">
+                        <div class="image-mask h-64 md:h-80">
+                            <img src="/mnt/kimi/upload/IMG-20251127-WA0073.jpg" alt="Escena teatral íntima" class="w-full h-full object-cover">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="image-mask h-48">
+                                <img src="/mnt/kimi/upload/IMG-20251126-WA0020.jpg" alt="Taller con máscaras" class="w-full h-full object-cover">
+                            </div>
+                            <div class="image-mask h-48">
+                                <img src="/mnt/kimi/upload/IMG-20251126-WA0033.jpg" alt="Dinámica grupal al aire libre" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-1 md:order-2">
+                        <span class="text-sm tracking-[0.2em] uppercase font-semibold block mb-4" style="color: var(--terracotta);">Proceso Creativo</span>
+                        <h2 class="font-display title-large text-4xl md:text-5xl mb-6" style="color: var(--forest);">Escena, Juego y Comunidad</h2>
+                        <div class="line-accent"></div>
+                        <p class="text-lg leading-relaxed mt-6 text-gray-700 mb-6">
+                            El trabajo escénico con niños, niñas y adolescentes requiere sensibilidad, juego estructurado y apertura al diálogo. Cada proceso es una construcción colectiva donde el arte se convierte en herramienta de expresión y transformación.
+                        </p>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border-l-4" style="border-color: var(--terracotta);">
+                            <p class="text-sm italic" style="color: var(--forest);">
+                                "El teatro aplicado permite que los cuerpos ocupen el espacio de manera consciente, creando narrativas colectivas que fortalecen el tejido social."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Línea 2 - Intervención Social -->
+        <section class="slide py-20" id="slide-5" style="background: linear-gradient(to right, #F5F1EB 0%, #ffffff 100%);">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="text-center mb-12">
+                    <span class="text-sm tracking-[0.2em] uppercase font-semibold block mb-4" style="color: var(--terracotta);">Línea 2</span>
+                    <h2 class="font-display title-large text-4xl md:text-5xl" style="color: var(--forest);">Intervención Social y Comunitaria</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-gray-600">Dispositivos escénicos participativos orientados a identidad territorial y prevención de violencia</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12">
+                    <div class="project-card bg-white p-8 rounded-lg shadow-md card-hover">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="font-display title-medium text-2xl" style="color: var(--forest);">Escenas de No Repetición</h3>
+                            <i data-lucide="heart-handshake" class="w-6 h-6" style="color: var(--terracotta);"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Fundación Accionarte</p>
+                        <p class="text-sm leading-relaxed">Trabajo escénico orientado a la memoria y prevención de violaciones a los derechos humanos.</p>
+                    </div>
+
+                    <div class="project-card bg-white p-8 rounded-lg shadow-md card-hover">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="font-display title-medium text-2xl" style="color: var(--forest);">Teatro para el Nuevo Barrio</h3>
+                            <i data-lucide="home" class="w-6 h-6" style="color: var(--terracotta);"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">OVAL</p>
+                        <p class="text-sm leading-relaxed">Intervención territorial mediante arte escénico en contextos de reconstrucción urbana.</p>
+                    </div>
+
+                    <div class="project-card bg-white p-8 rounded-lg shadow-md card-hover">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="font-display title-medium text-2xl" style="color: var(--forest);">Centro Diurno de Salud Mental</h3>
+                            <i data-lucide="brain" class="w-6 h-6" style="color: var(--terracotta);"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Puente Alto</p>
+                        <p class="text-sm leading-relaxed">Aplicación de técnicas teatrales en procesos de salud mental comunitaria.</p>
+                    </div>
+
+                    <div class="project-card bg-white p-8 rounded-lg shadow-md card-hover">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="font-display title-medium text-2xl" style="color: var(--forest);">Proyecto Rehabitar</h3>
+                            <i data-lucide="refresh-cw" class="w-6 h-6" style="color: var(--terracotta);"></i>
+                        </div>
+                        <p class="text-sm leading-relaxed">Procesos de reconstrucción identitaria y comunitaria a través del teatro aplicado.</p>
+                    </div>
+                </div>
+                
+                <div class="image-mask h-64 md:h-80 max-w-5xl mx-auto">
+                    <img src="/mnt/kimi/upload/IMG-20260120-WA0040.jpg" alt="Activación territorial con niñas" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Línea 3 - Formación con UNICEF -->
+        <section class="slide py-20" id="slide-6">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-sm tracking-[0.2em] uppercase font-semibold block mb-4" style="color: var(--terracotta);">Línea 3</span>
+                        <h2 class="font-display title-large text-4xl md:text-5xl mb-6" style="color: var(--forest);">Formación y Transferencia Metodológica</h2>
+                        <div class="line-accent"></div>
+                        <p class="text-lg leading-relaxed mt-6 text-gray-700 mb-8">Transferencia metodológica y fortalecimiento de equipos profesionales mediante herramientas escénicas.</p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow-sm card-hover">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: var(--forest); color: white;">
+                                    <i data-lucide="university" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display title-medium text-xl mb-1" style="color: var(--forest);">Docente UNAM – FITU 2025</h3>
+                                    <p class="text-sm text-gray-600">Formación de actores en teatro aplicado</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow-sm card-hover">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: var(--terracotta); color: white;">
+                                    <i data-lucide="heart" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display title-medium text-xl mb-1" style="color: var(--forest);">Taller + Humanidad</h3>
+                                    <p class="text-sm text-gray-600">UNICEF Chile – Desarrollo de habilidades socioemocionales</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow-sm card-hover">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: var(--clay); color: white;">
+                                    <i data-lucide="briefcase" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display title-medium text-xl mb-1" style="color: var(--forest);">SP Consultores</h3>
+                                    <p class="text-sm text-gray-600">Formación en habilidades comunicativas para equipos profesionales</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="image-mask h-64">
+                            <img src="/mnt/kimi/upload/IMG-20251028-WA0011.jpg" alt="Taller UNICEF grupo completo" class="w-full h-full object-cover">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="image-mask h-48">
+                                <img src="/mnt/kimi/upload/IMG-20251028-WA0013.jpg" alt="Dinámica de grupo UNICEF" class="w-full h-full object-cover">
+                            </div>
+                            <div class="image-mask h-48">
+                                <img src="/mnt/kimi/upload/IMG-20251028-WA0020.jpg" alt="Sesión de formación" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Metodologías y Cierre -->
+        <section class="slide py-20" id="slide-7" style="background-color: var(--charcoal); color: white;">
+            <div class="container mx-auto px-6 md:px-12">
+                <div class="max-w-4xl mx-auto text-center mb-16">
+                    <h2 class="font-display title-large text-4xl md:text-5xl mb-6">Diseño de Dispositivos Escénicos</h2>
+                    <p class="text-lg opacity-80">Metodologías específicas para la intervención artística situada</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-16">
+                    <div class="text-center p-6 border border-white border-opacity-20 rounded-lg hover:bg-white hover:bg-opacity-5 transition-all cursor-default">
+                        <i data-lucide="message-circle" class="w-8 h-8 mx-auto mb-3" style="color: var(--clay);"></i>
+                        <h3 class="font-display title-medium text-lg">Teatro Foro</h3>
+                    </div>
+                    <div class="text-center p-6 border border-white border-opacity-20 rounded-lg hover:bg-white hover:bg-opacity-5 transition-all cursor-default">
+                        <i data-lucide="rotate-ccw" class="w-8 h-8 mx-auto mb-3" style="color: var(--clay);"></i>
+                        <h3 class="font-display title-medium text-lg">Círculos de Memoria Escénica</h3>
+                    </div>
+                    <div class="text-center p-6 border border-white border-opacity-20 rounded-lg hover:bg-white hover:bg-opacity-5 transition-all cursor-default">
+                        <i data-lucide="activity" class="w-8 h-8 mx-auto mb-3" style="color: var(--clay);"></i>
+                        <h3 class="font-display title-medium text-lg">Mediación Performativa</h3>
+                    </div>
+                    <div class="text-center p-6 border border-white border-opacity-20 rounded-lg hover:bg-white hover:bg-opacity-5 transition-all cursor-default">
+                        <i data-lucide="map-pin" class="w-8 h-8 mx-auto mb-3" style="color: var(--clay);"></i>
+                        <h3 class="font-display title-medium text-lg">Activaciones Territoriales</h3>
+                    </div>
+                    <div class="text-center p-6 border border-white border-opacity-20 rounded-lg hover:bg-white hover:bg-opacity-5 transition-all cursor-default col-span-2 md:col-span-1">
+                        <i data-lucide="users-2" class="w-8 h-8 mx-auto mb-3" style="color: var(--clay);"></i>
+                        <h3 class="font-display title-medium text-lg">Intervenciones para Equipos</h3>
+                    </div>
+                </div>
+
+                <div class="max-w-3xl mx-auto text-center border-t border-white border-opacity-20 pt-12">
+                    <p class="font-display text-2xl md:text-3xl leading-relaxed mb-8" style="color: var(--clay); font-weight: 500;">
+                        "Mi trayectoria integra formación artística, intervención social, investigación académica y diseño metodológico..."
+                    </p>
+                    <p class="text-lg opacity-90">
+                        consolidando una práctica situada en el cruce entre <span style="color: var(--terracotta);">arte</span>, <span style="color: var(--clay);">territorio</span> e <span style="color: var(--terracotta);">institución</span>.
+                    </p>
+                    
+                    <div class="mt-12 flex justify-center gap-6">
+                        <a href="mailto:debbie.aliste@gmail.com" class="flex items-center gap-2 px-6 py-3 rounded-full transition-all hover:scale-105" style="background-color: var(--terracotta); color: white;">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span class="text-sm font-medium">Contactar</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // Animación de cortina inicial
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('curtain-text').style.opacity = '1';
+                document.getElementById('curtain-sub').style.opacity = '1';
+            }, 100);
+            
+            setTimeout(() => {
+                document.getElementById('curtain').classList.add('open');
+            }, 2000);
+        });
+
+        // Navegación entre slides
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dot');
+        let isScrolling = false;
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < slides.length) {
+                currentSlide = index;
+                slides[index].scrollIntoView({ behavior: 'smooth' });
+                updateSlides();
+            }
+        }
+
+        // Scroll con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                if (currentSlide < slides.length - 1) {
+                    goToSlide(currentSlide + 1);
+                }
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (currentSlide > 0) {
+                    goToSlide(currentSlide - 1);
+                }
+            }
+        });
+
+        // Scroll con rueda del mouse
+        let scrollTimeout;
+        document.addEventListener('wheel', (e) => {
+            if (scrollTimeout) return;
+            
+            scrollTimeout = setTimeout(() => {
+                scrollTimeout = null;
+            }, 800);
+
+            if (e.deltaY > 0 && currentSlide < slides.length - 1) {
+                goToSlide(currentSlide + 1);
+            } else if (e.deltaY < 0 && currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
+        });
+
+        // Intersection Observer para actualizar dots al hacer scroll manual
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(slides).indexOf(entry.target);
+                    currentSlide = index;
+                    updateSlides();
+                }
+            });
+        }, observerOptions);
+
+        slides.forEach(slide => observer.observe(slide));
+
+        // Touch events para móvil
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            const touchEndY = e.changedTouches[0].clientY;
+            const diff = touchStartY - touchEndY;
+
+            if (Math.abs(diff) > 50) {
+                if (diff > 0 && currentSlide < slides.length - 1) {
+                    goToSlide(currentSlide + 1);
+                } else if (diff < 0 && currentSlide > 0) {
+                    goToSlide(currentSlide - 1);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
